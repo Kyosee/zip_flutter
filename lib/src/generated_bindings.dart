@@ -1126,7 +1126,8 @@ abstract class ZipWriteStatus {
   static const int ZIP_WRITE_STATUS_WRITING = 3;
 }
 
-typedef ssize_t = ffi.LongLong;
+// ssize_t follows the pointer width, including 32-bit Android.
+typedef ssize_t = ffi.IntPtr;
 typedef ZipThreadWriteHandler = ffi.Int;
 
 /// Flags for tdefl_compress_data
